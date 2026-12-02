@@ -3,6 +3,7 @@ import { Part1 } from "./content/Part1";
 import { Part2 } from "./content/Part2";
 import { Part3 } from "./content/Part3";
 import { Part4 } from "./content/Part4";
+import { exportSingleHtml } from "./lib/exportHtml";
 import { exportWord } from "./lib/exportWord";
 
 const TOC: { id: string; label: string; l: 1 | 2 }[] = [
@@ -39,12 +40,25 @@ export default function App() {
     }
   };
 
+  const doExportHtml = () => {
+    if (!ref.current) return;
+    setExportError(null);
+    try {
+      exportSingleHtml(ref.current, "index.html");
+    } catch (e) {
+      setExportError("Der HTML-Export ist fehlgeschlagen: " + (e instanceof Error ? e.message : String(e)));
+    }
+  };
+
   return (
     <div>
       <div className="toolbar">
         <div className="toolbar-inner">
           <span className="name">Physik Lernskript</span>
-          <button className="tb-btn" onClick={doExport} disabled={busy}>
+          <button className="tb-btn" onClick={doExportHtml}>
+            Als HTML speichern (index.html)
+          </button>
+          <button className="tb-btn secondary" onClick={doExport} disabled={busy}>
             {busy ? "Wird erstellt ..." : "Als Word-Datei speichern (.doc)"}
           </button>
           <button className="tb-btn secondary" onClick={() => window.print()}>
@@ -80,7 +94,7 @@ export default function App() {
           <div className="box">
             <p className="box-title">Hinweis zur Benutzung</p>
             <p>
-              Die Abbildungen entsprechen den Zeichenanleitungen im Text. Mit den Schaltflächen oben kann das Skript als Word-Datei gespeichert oder gedruckt werden.
+              Die Abbildungen entsprechen den Zeichenanleitungen im Text. Mit den Schaltflächen oben kann das Skript als eigenständige HTML-Datei (z. B. für GitHub Pages) oder als Word-Datei gespeichert sowie gedruckt werden.
             </p>
           </div>
 
