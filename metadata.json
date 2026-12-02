@@ -1,0 +1,6 @@
+{
+  "name": "Physik Lernskript: Elektromagnetismus, Elektromotor und Halbleiter",
+  "description": "Lernskript mit Abbildungen, Zeichenanleitungen und Word-/PDF-Export zu Elektromagnetismus, Elektromotor, Halbleitern und Diode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

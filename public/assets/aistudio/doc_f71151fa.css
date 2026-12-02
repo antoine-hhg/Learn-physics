@@ -1,0 +1,210 @@
+/* Dokumentvorlage: bewusst schlicht gehalten, damit sie auch im Word-Export funktioniert */
+.doc {
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #111111;
+  background: #ffffff;
+}
+.doc p {
+  margin: 0 0 8pt 0;
+  text-align: left;
+}
+.doc h1 {
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  font-size: 20pt;
+  font-weight: bold;
+  color: #1f3864;
+  margin: 26pt 0 10pt 0;
+  padding: 0 0 3pt 0;
+  border-bottom: 1.5pt solid #2f5496;
+  line-height: 1.2;
+}
+.doc h1.part {
+  page-break-before: always;
+}
+.doc h2 {
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  font-size: 14pt;
+  font-weight: bold;
+  color: #2f5496;
+  margin: 18pt 0 6pt 0;
+  line-height: 1.25;
+}
+.doc h3 {
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  font-size: 12pt;
+  font-weight: bold;
+  color: #1f3763;
+  margin: 12pt 0 4pt 0;
+}
+.doc ul,
+.doc ol {
+  margin: 0 0 8pt 0;
+  padding-left: 22pt;
+}
+.doc li {
+  margin: 0 0 3pt 0;
+}
+.doc ul {
+  list-style-type: disc;
+}
+.doc ol {
+  list-style-type: decimal;
+}
+.doc .title {
+  font-size: 26pt;
+  font-weight: bold;
+  color: #1f3864;
+  margin: 0 0 4pt 0;
+  line-height: 1.15;
+}
+.doc .subtitle {
+  font-size: 13pt;
+  color: #595959;
+  margin: 0 0 14pt 0;
+}
+.doc table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6pt 0 12pt 0;
+}
+.doc th {
+  background: #d9e2f3;
+  border: 1pt solid #8eaadb;
+  padding: 4pt 6pt;
+  text-align: left;
+  font-weight: bold;
+  vertical-align: top;
+}
+.doc td {
+  border: 1pt solid #8eaadb;
+  padding: 4pt 6pt;
+  vertical-align: top;
+}
+.doc table.plain td {
+  border: none;
+  padding: 2pt 6pt 2pt 0;
+}
+.doc table.meta td {
+  border: none;
+  border-bottom: 0.75pt solid #7f7f7f;
+  padding: 8pt 6pt 2pt 0;
+}
+.doc .toc {
+  margin: 4pt 0 10pt 0;
+}
+.doc .toc p {
+  margin: 0 0 2pt 0;
+}
+.doc .toc p.l1 {
+  font-weight: bold;
+  margin-top: 6pt;
+}
+.doc .toc p.l2 {
+  margin-left: 18pt;
+}
+.doc .toc a {
+  color: #111111;
+  text-decoration: none;
+}
+.doc .box {
+  border: 0.75pt solid #8eaadb;
+  border-left: 4pt solid #2f5496;
+  background: #f2f6fc;
+  padding: 6pt 10pt 2pt 10pt;
+  margin: 10pt 0 12pt 0;
+}
+.doc .box .box-title {
+  font-weight: bold;
+  color: #1f3864;
+  margin: 0 0 4pt 0;
+}
+.doc .box.draw {
+  border: 0.75pt solid #a6a6a6;
+  border-left: 4pt solid #7f7f7f;
+  background: #f7f7f7;
+}
+.doc .box.draw .box-title {
+  color: #404040;
+}
+.doc .box.extra {
+  border: 0.75pt solid #bfbfbf;
+  border-left: 4pt solid #bf9000;
+  background: #fffbea;
+}
+.doc .box.extra .box-title {
+  color: #7f6000;
+}
+.doc .box.solution {
+  border: 0.75pt solid #a9d18e;
+  border-left: 4pt solid #548235;
+  background: #f4faf0;
+}
+.doc .box ul,
+.doc .box ol {
+  margin-bottom: 6pt;
+}
+.doc .fig {
+  text-align: center;
+  margin: 10pt 0 14pt 0;
+  page-break-inside: avoid;
+}
+.doc .fig img {
+  max-width: 100%;
+}
+.doc .fig .cap {
+  text-align: center;
+  font-size: 10pt;
+  color: #404040;
+  margin: 4pt 0 0 0;
+}
+.doc .formula {
+  text-align: center;
+  font-family: "Cambria Math", Cambria, "Times New Roman", serif;
+  font-size: 13pt;
+  margin: 6pt 0 10pt 0;
+}
+.doc .small {
+  font-size: 9.5pt;
+  color: #595959;
+}
+.doc .task {
+  margin: 0 0 10pt 0;
+}
+.doc .task .tn {
+  font-weight: bold;
+  color: #1f3864;
+}
+.doc .answer-line {
+  border-bottom: 0.75pt solid #7f7f7f;
+  height: 16pt;
+  margin: 0;
+}
+.doc .sol-item {
+  margin: 0 0 8pt 0;
+}
+.doc .sol-item .tn {
+  font-weight: bold;
+  color: #385723;
+}
+.doc .footer-note {
+  margin-top: 24pt;
+  border-top: 0.75pt solid #7f7f7f;
+  padding-top: 4pt;
+  font-size: 9pt;
+  color: #595959;
+}
+
+@media print {
+  .doc .fig,
+  .doc .box,
+  .doc table {
+    page-break-inside: avoid;
+  }
+  .doc h1,
+  .doc h2,
+  .doc h3 {
+    page-break-after: avoid;
+  }
+}
